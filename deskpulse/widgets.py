@@ -7,7 +7,7 @@ from PyQt6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath, QPen
 from PyQt6.QtWidgets import QWidget
 
 
-def heat_color(pct: float, default_hex: str = "#00f5d4") -> QColor:
+def heat_color(pct: float, default_hex: str = "#00ff66") -> QColor:
     if pct >= 85:
         return QColor("#ff2a6d")
     if pct >= 65:
@@ -18,7 +18,7 @@ def heat_color(pct: float, default_hex: str = "#00f5d4") -> QColor:
 class MetricBar(QWidget):
     """Thin glowing horizontal progress bar."""
 
-    def __init__(self, accent: str = "#00f5d4", height: int = 5, parent: QWidget | None = None) -> None:
+    def __init__(self, accent: str = "#00ff66", height: int = 5, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._value = 0.0
         self._accent = accent
@@ -38,7 +38,7 @@ class MetricBar(QWidget):
         r = QRectF(self.rect())
 
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(148, 163, 184, 34))
+        p.setBrush(QColor(255, 255, 255, 22))
         p.drawRoundedRect(r, r.height() / 2, r.height() / 2)
 
         if self._value > 0.4:
@@ -79,16 +79,16 @@ class CoreMiniStrip(QWidget):
         for i, val in enumerate(self._cores):
             x = i * (bw + gap)
             # Track
-            p.setBrush(QColor(148, 163, 184, 24))
+            p.setBrush(QColor(255, 255, 255, 18))
             p.drawRoundedRect(QRectF(x, 0, bw, h), 1.5, 1.5)
             # Bar
             bh = max(2.0, h * (min(100.0, max(0.0, val)) / 100.0))
-            p.setBrush(heat_color(val, "#00f5d4"))
+            p.setBrush(heat_color(val, "#00ff66"))
             p.drawRoundedRect(QRectF(x, h - bh, bw, bh), 1.5, 1.5)
 
 
 class NetworkSparkline(QWidget):
-    """Dual-series anti-aliased sparkline for live download (cyan) and upload (magenta) Mbps."""
+    """Dual-series anti-aliased sparkline for live download (green) and upload (white) Mbps."""
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -115,7 +115,7 @@ class NetworkSparkline(QWidget):
             return
 
         # Subtle background grid
-        p.setPen(QPen(QColor(0, 245, 212, 22), 1.0))
+        p.setPen(QPen(QColor(255, 255, 255, 22), 1.0))
         p.drawLine(QPointF(0, h * 0.5), QPointF(w, h * 0.5))
         p.drawLine(QPointF(0, h - 1.0), QPointF(w, h - 1.0))
 
@@ -156,5 +156,5 @@ class NetworkSparkline(QWidget):
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawPath(path)
 
-        draw_line(self._up, "#ff5da2", 42)
-        draw_line(self._down, "#00f5d4", 64)
+        draw_line(self._up, "#d4d4d4", 34)
+        draw_line(self._down, "#00ff66", 58)

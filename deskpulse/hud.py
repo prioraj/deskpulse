@@ -40,12 +40,12 @@ def _make_tray_icon() -> QIcon:
     pix.fill(Qt.GlobalColor.transparent)
     p = QPainter(pix)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    p.setBrush(QColor(6, 11, 22, 235))
-    p.setPen(QPen(QColor("#00f5d4"), 4))
+    p.setBrush(QColor(8, 8, 8, 240))
+    p.setPen(QPen(QColor("#e5e5e5"), 4))
     p.drawRoundedRect(6, 6, 52, 52, 14, 14)
 
     poly = QPolygon([QPoint(32, 16), QPoint(48, 32), QPoint(32, 48), QPoint(16, 32)])
-    p.setBrush(QColor("#00f5d4"))
+    p.setBrush(QColor("#00ff66"))
     p.setPen(Qt.PenStyle.NoPen)
     p.drawPolygon(poly)
     p.end()
@@ -178,10 +178,10 @@ class DeskPulseHUD(QWidget):
         cg.setHorizontalSpacing(10)
         cg.setVerticalSpacing(2)
 
-        self.c_cpu = self._mini_stat("CPU", "#00f5d4")
-        self.c_gpu = self._mini_stat("GPU", "#c084fc")
-        self.c_ram = self._mini_stat("RAM", "#38bdf8")
-        self.c_net = self._mini_stat("NET", "#f59e0b")
+        self.c_cpu = self._mini_stat("CPU", "#00ff66")
+        self.c_gpu = self._mini_stat("GPU", "#e5e5e5")
+        self.c_ram = self._mini_stat("RAM", "#d4d4d4")
+        self.c_net = self._mini_stat("NET", "#00ff66")
         cg.addWidget(self.c_cpu[0], 0, 0)
         cg.addWidget(self.c_gpu[0], 0, 1)
         cg.addWidget(self.c_ram[0], 1, 0)
@@ -201,7 +201,7 @@ class DeskPulseHUD(QWidget):
         cl.setContentsMargins(10, 8, 10, 8)
         cl.setSpacing(5)
         cr = QHBoxLayout()
-        cr.addWidget(self._section_label("CPU", "#00f5d4"))
+        cr.addWidget(self._section_label("CPU", "#00ff66"))
         self.lbl_cpu_sub = QLabel("-- GHz")
         self.lbl_cpu_sub.setObjectName("Muted")
         cr.addWidget(self.lbl_cpu_sub)
@@ -210,7 +210,7 @@ class DeskPulseHUD(QWidget):
         self.lbl_cpu_val.setObjectName("BigVal")
         cr.addWidget(self.lbl_cpu_val)
         cl.addLayout(cr)
-        self.bar_cpu = MetricBar("#00f5d4", height=5)
+        self.bar_cpu = MetricBar("#00ff66", height=5)
         cl.addWidget(self.bar_cpu)
         self.core_strip = CoreMiniStrip()
         cl.addWidget(self.core_strip)
@@ -223,7 +223,7 @@ class DeskPulseHUD(QWidget):
         gl.setContentsMargins(10, 8, 10, 8)
         gl.setSpacing(4)
         gr = QHBoxLayout()
-        gr.addWidget(self._section_label("GPU", "#c084fc"))
+        gr.addWidget(self._section_label("GPU", "#e5e5e5"))
         self.lbl_gpu_meta = QLabel("Scanning...")
         self.lbl_gpu_meta.setObjectName("Muted")
         gr.addWidget(self.lbl_gpu_meta)
@@ -232,7 +232,7 @@ class DeskPulseHUD(QWidget):
         self.lbl_gpu_val.setObjectName("BigVal")
         gr.addWidget(self.lbl_gpu_val)
         gl.addLayout(gr)
-        self.bar_gpu = MetricBar("#c084fc", height=5)
+        self.bar_gpu = MetricBar("#e5e5e5", height=5)
         gl.addWidget(self.bar_gpu)
         self.lbl_gpu_name = QLabel("No GPU sensor")
         self.lbl_gpu_name.setObjectName("TinyMuted")
@@ -246,7 +246,7 @@ class DeskPulseHUD(QWidget):
         rl.setContentsMargins(10, 8, 10, 8)
         rl.setSpacing(5)
         rr = QHBoxLayout()
-        rr.addWidget(self._section_label("RAM", "#38bdf8"))
+        rr.addWidget(self._section_label("RAM", "#d4d4d4"))
         self.lbl_ram_sub = QLabel("-- / -- GB")
         self.lbl_ram_sub.setObjectName("Muted")
         rr.addWidget(self.lbl_ram_sub)
@@ -255,7 +255,7 @@ class DeskPulseHUD(QWidget):
         self.lbl_ram_val.setObjectName("BigVal")
         rr.addWidget(self.lbl_ram_val)
         rl.addLayout(rr)
-        self.bar_ram = MetricBar("#38bdf8", height=5)
+        self.bar_ram = MetricBar("#d4d4d4", height=5)
         rl.addWidget(self.bar_ram)
         fv.addWidget(ram_card)
 
@@ -267,7 +267,7 @@ class DeskPulseHUD(QWidget):
         nl.setContentsMargins(10, 8, 10, 8)
         nl.setSpacing(6)
         nr = QHBoxLayout()
-        nr.addWidget(self._section_label("NETWORK", "#00f5d4"))
+        nr.addWidget(self._section_label("NETWORK", "#00ff66"))
         self.lbl_conns = QLabel("0 links")
         self.lbl_conns.setObjectName("Muted")
         nr.addWidget(self.lbl_conns)
@@ -290,7 +290,7 @@ class DeskPulseHUD(QWidget):
         pl = QVBoxLayout(ports_card)
         pl.setContentsMargins(10, 7, 10, 7)
         pl.setSpacing(4)
-        pl.addWidget(self._section_label("ACTIVE LOCAL PORTS", "#00e5ff"))
+        pl.addWidget(self._section_label("ACTIVE LOCAL PORTS", "#e5e5e5"))
         self.lbl_ports = QLabel("Scanning...")
         self.lbl_ports.setObjectName("PortsText")
         self.lbl_ports.setWordWrap(True)
@@ -303,7 +303,7 @@ class DeskPulseHUD(QWidget):
         prl = QVBoxLayout(proc_card)
         prl.setContentsMargins(10, 7, 10, 7)
         prl.setSpacing(3)
-        prl.addWidget(self._section_label("TOP PROCESSES", "#94a3b8"))
+        prl.addWidget(self._section_label("TOP PROCESSES", "#a3a3a3"))
         self.proc_rows: list[tuple[QLabel, QLabel]] = []
         for _ in range(4):
             row = QHBoxLayout()
@@ -348,7 +348,7 @@ class DeskPulseHUD(QWidget):
         )
         v = QLabel("--")
         v.setStyleSheet(
-            "color: #f1f5f9; font-size: 11px; font-weight: 700; font-family: 'Consolas', monospace;"
+            "color: #f5f5f5; font-size: 11px; font-weight: 700; font-family: 'Consolas', monospace;"
         )
         lay.addWidget(k)
         lay.addStretch(1)
@@ -358,39 +358,39 @@ class DeskPulseHUD(QWidget):
     def _apply_styles(self) -> None:
         self.setStyleSheet("""
             #BrandDot {
-                color: #00f5d4;
+                color: #00ff66;
                 font-size: 12px;
             }
             #BrandTitle {
-                color: #f8fafc;
+                color: #f5f5f5;
                 font-size: 11px;
                 font-weight: 700;
                 letter-spacing: 2px;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
             #HostTag {
-                color: #64748b;
+                color: #8f8f8f;
                 font-size: 9px;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
             #IconBtn {
-                background: rgba(15, 23, 42, 130);
-                color: #94a3b8;
-                border: 1px solid rgba(148, 163, 184, 42);
+                background: rgba(24, 24, 24, 190);
+                color: #a3a3a3;
+                border: 1px solid rgba(115, 115, 115, 75);
                 border-radius: 4px;
                 font-size: 11px;
                 font-weight: 700;
                 padding: 0px;
             }
             #IconBtn:hover {
-                color: #00f5d4;
-                border-color: #00f5d4;
-                background: rgba(0, 245, 212, 30);
+                color: #00ff66;
+                border-color: #00ff66;
+                background: rgba(0, 255, 102, 24);
             }
             #CloseBtn {
-                background: rgba(15, 23, 42, 130);
-                color: #94a3b8;
-                border: 1px solid rgba(148, 163, 184, 42);
+                background: rgba(24, 24, 24, 190);
+                color: #a3a3a3;
+                border: 1px solid rgba(115, 115, 115, 75);
                 border-radius: 4px;
                 font-size: 12px;
                 font-weight: 700;
@@ -402,44 +402,44 @@ class DeskPulseHUD(QWidget):
                 background: rgba(255, 42, 109, 32);
             }
             #Card {
-                background: rgba(9, 16, 30, 175);
-                border: 1px solid rgba(0, 245, 212, 36);
+                background: rgba(16, 16, 16, 200);
+                border: 1px solid rgba(255, 255, 255, 28);
                 border-radius: 8px;
             }
             #BigVal {
-                color: #f8fafc;
+                color: #f5f5f5;
                 font-size: 14px;
                 font-weight: 700;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
             #NetVal {
-                color: #e2e8f0;
+                color: #e5e5e5;
                 font-size: 10px;
                 font-weight: 700;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
             #Muted {
-                color: #94a3b8;
+                color: #a3a3a3;
                 font-size: 10px;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
             #TinyMuted {
-                color: #64748b;
+                color: #8f8f8f;
                 font-size: 9px;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
             #PortsText {
-                color: #7df9ff;
+                color: #d4d4d4;
                 font-size: 10px;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
             #ProcName {
-                color: #e2e8f0;
+                color: #e5e5e5;
                 font-size: 10px;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
             #ProcMetric {
-                color: #00f5d4;
+                color: #00ff66;
                 font-size: 10px;
                 font-family: 'Consolas', 'Cascadia Mono', monospace;
             }
@@ -494,7 +494,7 @@ class DeskPulseHUD(QWidget):
         self.full_panel.setVisible(not self._compact)
         self.btn_mode.setText("⊞" if self._compact else "▬")
         self.btn_pin.setStyleSheet(
-            "color: #00f5d4; border-color: #00f5d4; background: rgba(0, 245, 212, 34);"
+            "color: #00ff66; border-color: #00ff66; background: rgba(0, 255, 102, 24);"
             if self._on_top
             else ""
         )
@@ -531,7 +531,7 @@ class DeskPulseHUD(QWidget):
         cpu = data["cpu_total"]
         self.lbl_cpu_val.setText(f"{cpu:.0f}%")
         self.lbl_cpu_sub.setText(f"{data['cpu_ghz']:.2f} GHz" if data["cpu_ghz"] else "")
-        self.bar_cpu.set_value(cpu, "#00f5d4")
+        self.bar_cpu.set_value(cpu, "#00ff66")
         self.core_strip.set_cores(data["cpu_per_core"])
 
         gpu = data["gpu"]
@@ -543,19 +543,19 @@ class DeskPulseHUD(QWidget):
             self.lbl_gpu_val.setText(f"{gu:.0f}%")
             self.lbl_gpu_meta.setText(" · ".join(x for x in (temp_s, pwr_s) if x))
             self.lbl_gpu_name.setText(" · ".join(x for x in (gpu.get("name", "GPU"), vram_s) if x))
-            self.bar_gpu.set_value(gu, "#c084fc")
+            self.bar_gpu.set_value(gu, "#e5e5e5")
             self.c_gpu[1].setText(f"{gu:.0f}% {temp_s}".strip())
         else:
             self.lbl_gpu_val.setText("N/A")
             self.lbl_gpu_meta.setText("")
             self.lbl_gpu_name.setText("No GPU sensor detected")
-            self.bar_gpu.set_value(0.0, "#c084fc")
+            self.bar_gpu.set_value(0.0, "#e5e5e5")
             self.c_gpu[1].setText("N/A")
 
         ram = data["ram_pct"]
         self.lbl_ram_val.setText(f"{ram:.0f}%")
         self.lbl_ram_sub.setText(f"{data['ram_used_gb']:.1f} / {data['ram_total_gb']:.0f} GB")
-        self.bar_ram.set_value(ram, "#38bdf8")
+        self.bar_ram.set_value(ram, "#d4d4d4")
 
         down = data["down_mbps"]
         up = data["up_mbps"]
@@ -596,12 +596,12 @@ class DeskPulseHUD(QWidget):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         r = QRectF(1.0, 1.0, self.width() - 2.0, self.height() - 2.0)
 
-        p.setBrush(QColor(5, 9, 18, 224))
-        p.setPen(QPen(QColor(0, 245, 212, 92), 1.2))
+        p.setBrush(QColor(8, 8, 8, 232))
+        p.setPen(QPen(QColor(115, 115, 115, 110), 1.2))
         p.drawRoundedRect(r, 11.0, 11.0)
 
-        # Voidborn corner ticks
-        p.setPen(QPen(QColor("#00f5d4"), 2.0))
+        # Stealth monochrome corner ticks with surgical green touch
+        p.setPen(QPen(QColor("#00ff66"), 2.0))
         ln = 12.0
         # Top-left
         p.drawLine(QPoint(2, 10), QPoint(2, 2))
