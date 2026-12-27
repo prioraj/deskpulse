@@ -1,0 +1,14 @@
+# Dependencies & build
+.venv/
+__pycache__/
+*.py[cod]
+build/
+release/
+*.spec
+dist/
+
+# Local state & logs
+settings.json
+*.log
+.DS_Store
+Thumbs.db
